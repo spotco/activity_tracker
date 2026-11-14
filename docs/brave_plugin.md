@@ -26,23 +26,25 @@ Brave extension (browser_extension/)
 
 `allowed_origins` is one extension id, `chrome-extension://<id>/`. Do not use a wildcard.
 
-The id is assigned by Brave from the unpacked folder path. On this machine it is `pccnbfglhhflbjeapnjgijgdogfgjpcl`. Another folder path gets another id, and the manifest must be reinstalled for that id.
+The manifest contains a fixed public `key`, so Brave derives the same extension id from it even if the unpacked folder moves. The current id is `fgafdlcmpinmpfoklnbikgnfknhdeklf`. The matching private signing key is stored outside the repository at `%LOCALAPPDATA%\ActivityTracker\extension_keys\activity_tracker_extension.pem`; keep it backed up securely if you need to package/sign this extension later. Do not commit the private key.
 
 ## Install
 
 1. Start the tracker (`activity_tracker.pyw`).
 2. In Brave, open `brave://extensions`, turn on Developer mode, and Load unpacked on `browser_extension/`.
-3. Copy the extension id from that card.
+3. Confirm the extension id on that card is `fgafdlcmpinmpfoklnbikgnfknhdeklf`.
 4. Build and register the host:
 
 ```powershell
 .\scripts\build_native_host.ps1
-.\scripts\install_host.ps1 -ExtensionId YOUR_EXTENSION_ID_HERE
+.\scripts\install_host.ps1 -ExtensionId fgafdlcmpinmpfoklnbikgnfknhdeklf
 ```
 
 5. Reload the extension on `brave://extensions`.
 
 `install_host.ps1` copies the built exe into `%LOCALAPPDATA%\ActivityTracker\native_host\`, writes the manifest as UTF-8 without a BOM, and sets the registry default value to that manifest path. The manifest `path` is an absolute `.exe` path with Windows backslashes.
+
+If reinstalling a changed host while Brave is connected, disable the Activity Tracker extension first so Brave releases the executable. If the installed exe already matches the build, the installer skips the copy and can update the allowlist while the host is in use.
 
 Uninstall with `.\scripts\uninstall_host.ps1`. That removes both the Chrome key this Brave reads and the older `HKCU\Software\BraveSoftware\Brave-Browser\NativeMessagingHosts\com.spotco.activity_tracker` key.
 

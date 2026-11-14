@@ -89,7 +89,7 @@ Windows foreground sampling remains the only source of credited seconds. Extensi
 
 1. Start the tracker (`activity_tracker.pyw` or the CLI standalone session).
 2. In Brave, open `brave://extensions`, enable **Developer mode**, and **Load unpacked** pointing at the `browser_extension` folder in this repository.
-3. Copy the extension id shown on the card (32 lowercase letters).
+3. Confirm the extension id shown on the card is `fgafdlcmpinmpfoklnbikgnfknhdeklf`. The public key in `browser_extension/manifest.json` pins this id across folder moves.
 4. Build the native host executable (requires PyInstaller once):
 
    ```powershell
@@ -99,13 +99,15 @@ Windows foreground sampling remains the only source of credited seconds. Extensi
 5. Register the native host for your extension id (HKCU only; no admin):
 
    ```powershell
-   .\scripts\install_host.ps1 -ExtensionId YOUR_EXTENSION_ID_HERE
+   .\scripts\install_host.ps1 -ExtensionId fgafdlcmpinmpfoklnbikgnfknhdeklf
    ```
    The installer copies `dist\activity_tracker_native_host.exe` into `%LOCALAPPDATA%\ActivityTracker\native_host\` and registers that `.exe` path (Brave/Chrome on Windows reject `.cmd` hosts). This Brave build reads `HKCU\Software\Google\Chrome\NativeMessagingHosts`, so that is the key the installer writes.
 
    Setup, the registry discovery failure, and startup behavior are written up in [docs/brave_plugin.md](docs/brave_plugin.md).
 
 6. Reload the extension if needed. Open the extension popup; it should show **Native host: connected** while the tracker is running.
+
+The matching private signing key is stored outside the repository at `%LOCALAPPDATA%\ActivityTracker\extension_keys\activity_tracker_extension.pem`. Keep it backed up securely if you need to package/sign the extension later; do not commit it.
 
 ### Export schema version 2
 

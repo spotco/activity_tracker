@@ -3,6 +3,7 @@
   "name": "Activity Tracker Browser Labels",
   "version": "1.0.0",
   "description": "Sends focused-tab hostnames to the local Activity Tracker. No URLs, history, or timing.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0Y5TcBbm+ZOvQVSlINVEDVs0Wwo9yFdW4y+th/k8fbdLr/I2GGbvcnMShIr5jcNEO7+YytWOZf56TVxLOdKdP/1Rmx4GnH2/3KA6sBFQ6wSTplYjYmqr/pwsGiViH9zTtorikhl2XQ6FUyiuXrBlsIFofo4XXhpSGVRGTvDhpBrswpV2GOMKO55WfvGuET5KqYOo8NH/gHVixjlFHgUkO9NKBLY0NNpwu574pBTffIVx9PpfqE7TFOXWDwKa747kAoDmtbJdVbL3PCbUvXSs47Z4js8bioiqMqRIbjbLhfdAJuT/w0uSlMUv6llyPLZOBsHjGZQVxgcvfG8F/DF4TQIDAQAB",
   "permissions": ["tabs", "windows", "nativeMessaging", "alarms"],
   "host_permissions": ["http://*/*", "https://*/*"],
   "options_ui": {

@@ -26,7 +26,22 @@ if (-not (Test-Path $builtHost)) {
     throw "Native host executable not found at '$builtHost'. Build it first with scripts\build_native_host.ps1"
 }
 $installedHostExe = Join-Path $hostDir "activity_tracker_native_host.exe"
-Copy-Item -Path $builtHost -Destination $installedHostExe -Force
+$shouldCopyHost = $true
+if (Test-Path $installedHostExe) {
+    $builtHash = (Get-FileHash -LiteralPath $builtHost -Algorithm SHA256).Hash
+    $installedHash = (Get-FileHash -LiteralPath $installedHostExe -Algorithm SHA256).Hash
+    $shouldCopyHost = $builtHash -ne $installedHash
+}
+
+if ($shouldCopyHost) {
+    try {
+        Copy-Item -Path $builtHost -Destination $installedHostExe -Force
+    } catch {
+        throw "Could not install the native host executable. If Brave is connected, disable the Activity Tracker extension in brave://extensions and rerun. Details: $($_.Exception.Message)"
+    }
+} else {
+    Write-Host "Installed native host executable already matches the build; skipping copy."
+}
 
 $manifestObject = [ordered]@{
     name = "com.spotco.activity_tracker"
