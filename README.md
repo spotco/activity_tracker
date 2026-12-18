@@ -151,3 +151,7 @@ node --test tests/js/test_hostname.mjs
 ```
 
 The tests use synthetic timestamps and do not generate keyboard or mouse input. The Win32 calls, tray icon, dialogs, and locked-desktop behavior require a Windows interactive desktop for a GUI smoke test.
+
+## Provider-independent calendar
+
+The [portable tracker](portable/README.md) provides a local SQLite calendar, JSON API, CLI and MCP server. It can import existing tracker backups and Windows foreground exports.
