@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activity Tracker</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><div><small>PERSONAL WORKSPACE</small><h1>Activity Tracker</h1></div><button id="new">+ Log activity</button></header>
+  <nav id="nav" aria-label="Views"></nav>
+  <main id="main"></main>
+  <p id="error" role="alert" hidden></p>
+  <dialog id="editor">
+    <form id="edit-form">
+      <h2 id="edit-title">Edit record</h2>
+      <div id="session-fields">
+        <label>Date <input id="date" type="date"></label>
+        <label>Activity <input id="subject"></label>
+        <label>Minutes <input id="minutes" type="number" min="1" max="1440" placeholder="Unknown"></label>
+        <label>Category <select id="category"></select></label>
+        <label>Intention <select id="intention"><option>unclassified</option><option>planned</option><option>necessary</option><option>distraction</option></select></label>
+        <label>Displaced activity <input id="displaced"></label>
+        <label>Notes <textarea id="note" rows="4"></textarea></label>
+        <label>Custom fields (JSON) <textarea id="custom" rows="3" spellcheck="false">{}</textarea></label>
+      </div>
+      <label id="json-label">Record JSON <textarea id="json" rows="16" spellcheck="false"></textarea></label>
+      <footer><button type="button" id="cancel">Cancel</button><button type="submit">Save</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>
